@@ -1,0 +1,79 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="930" height="1288" viewBox="0 0 930 1288" font-family="Helvetica Neue, Helvetica, Arial, sans-serif">
+<defs>
+<marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerUnits="userSpaceOnUse" markerWidth="10" markerHeight="10" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="#5B6575"/></marker>
+<marker id="arrow-s" viewBox="0 0 10 10" refX="9" refY="5" markerUnits="userSpaceOnUse" markerWidth="10" markerHeight="10" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="#5B6575"/></marker>
+<marker id="arrow-thick" viewBox="0 0 10 10" refX="9" refY="5" markerUnits="userSpaceOnUse" markerWidth="12" markerHeight="12" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="#5B6575"/></marker>
+<marker id="arrow-thick-s" viewBox="0 0 10 10" refX="9" refY="5" markerUnits="userSpaceOnUse" markerWidth="12" markerHeight="12" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="#5B6575"/></marker>
+<filter id="sh" x="-5%" y="-5%" width="110%" height="120%"><feDropShadow dx="0" dy="1.5" stdDeviation="1.5" flood-color="#0F172A" flood-opacity="0.10"/></filter>
+</defs>
+<rect width="100%" height="100%" fill="#FFFFFF"/>
+<text x="40" y="58" font-size="22" font-weight="700" fill="#111827">Порядок раскатки ./deploy.sh</text>
+<text x="40" y="82" font-size="13.5" fill="#6B7280">Каждый шаг ждёт статус гостя DONE-*; Exchange идёт параллельно AD FS и Keycloak</text>
+<path d="M 465.0 178.0 L 465.0 223.0" fill="none" stroke="#5B6575" stroke-width="1.6" marker-end="url(#arrow)" stroke-linejoin="round"/>
+<path d="M 465.0 302.0 L 465.0 347.0" fill="none" stroke="#5B6575" stroke-width="1.6" marker-end="url(#arrow)" stroke-linejoin="round"/>
+<path d="M 465.0 410.0 L 465.0 455.0" fill="none" stroke="#5B6575" stroke-width="1.6" marker-end="url(#arrow)" stroke-linejoin="round"/>
+<path d="M 465.0 518.0 L 465.0 563.0" fill="none" stroke="#5B6575" stroke-width="1.6" marker-end="url(#arrow)" stroke-linejoin="round"/>
+<path d="M 465.0 626.0 L 465.0 671.0" fill="none" stroke="#5B6575" stroke-width="1.6" marker-end="url(#arrow)" stroke-linejoin="round"/>
+<path d="M 465.0 734.0 L 465.0 787.0" fill="none" stroke="#5B6575" stroke-width="1.6" marker-end="url(#arrow)" stroke-linejoin="round"/>
+<path d="M 580.0 702.5 L 775.0 702.5 L 775.0 779.0" fill="none" stroke="#5B6575" stroke-width="1.6" marker-end="url(#arrow)" stroke-linejoin="round"/>
+<rect x="654.4" y="692.5" width="46.2" height="20" rx="6" fill="#FFFFFF" stroke="#E5E7EB"/>
+<text x="677.5" y="706.5" font-size="11.5" fill="#374151" text-anchor="middle">фоном</text>
+<path d="M 465.0 850.0 L 465.0 903.0" fill="none" stroke="#5B6575" stroke-width="1.6" marker-end="url(#arrow)" stroke-linejoin="round"/>
+<path d="M 465.0 982.0 L 465.0 1027.0" fill="none" stroke="#5B6575" stroke-width="1.6" marker-end="url(#arrow)" stroke-linejoin="round"/>
+<path d="M 775.0 858.0 L 775.0 1058.5 L 580.0 1058.5" fill="none" stroke="#5B6575" stroke-width="1.6" marker-end="url(#arrow)" stroke-linejoin="round"/>
+<rect x="726.1" y="948.2" width="97.7" height="20" rx="6" fill="#FFFFFF" stroke="#E5E7EB"/>
+<text x="775.0" y="962.2" font-size="11.5" fill="#374151" text-anchor="middle">DONE-exchange</text>
+<path d="M 465.0 1090.0 L 465.0 1135.0" fill="none" stroke="#5B6575" stroke-width="1.6" marker-end="url(#arrow)" stroke-linejoin="round"/>
+<rect x="375" y="120.0" width="180" height="58" rx="29.0" fill="#FFFFFF" stroke="#9AA3AF" stroke-width="1.5" filter="url(#sh)"/>
+<text x="465.0" y="154.5" font-size="15" font-weight="700" fill="#374151" text-anchor="middle">./deploy.sh</text>
+<rect x="350" y="223.0" width="230" height="79" rx="10" fill="#E6F6F7" stroke="#2A8C99" stroke-width="1.5" filter="url(#sh)"/>
+<rect x="350" y="233.0" width="4" height="59" rx="2" fill="#2A8C99"/>
+<text x="366" y="249.0" font-size="15" font-weight="700" fill="#16616B">build.sh</text>
+<text x="366" y="269.0" font-size="12.5" fill="#4B5563">unattend-ISO, qm create,</text>
+<text x="366" y="285.0" font-size="12.5" fill="#4B5563">UEFI-ключ</text>
+<rect x="350" y="347.0" width="230" height="63" rx="10" fill="#E8F0FB" stroke="#2F5D9A" stroke-width="1.5" filter="url(#sh)"/>
+<rect x="350" y="357.0" width="4" height="43" rx="2" fill="#2F5D9A"/>
+<text x="366" y="373.0" font-size="15" font-weight="700" fill="#1F3A5F">DC01: промо леса</text>
+<text x="366" y="393.0" font-size="12.5" fill="#4B5563">DONE-forest</text>
+<rect x="350" y="455.0" width="230" height="63" rx="10" fill="#E8F0FB" stroke="#2F5D9A" stroke-width="1.5" filter="url(#sh)"/>
+<rect x="350" y="465.0" width="4" height="43" rx="2" fill="#2F5D9A"/>
+<text x="366" y="481.0" font-size="15" font-weight="700" fill="#1F3A5F">IDP01, EX01: join</text>
+<text x="366" y="501.0" font-size="12.5" fill="#4B5563">DONE-node</text>
+<rect x="350" y="563.0" width="230" height="63" rx="10" fill="#E6F6F7" stroke="#2A8C99" stroke-width="1.5" filter="url(#sh)"/>
+<rect x="350" y="573.0" width="4" height="43" rx="2" fill="#2A8C99"/>
+<text x="366" y="589.0" font-size="15" font-weight="700" fill="#16616B">DNS-записи на DC01</text>
+<text x="366" y="609.0" font-size="12.5" fill="#4B5563">sts, kc, mail, autodiscover</text>
+<rect x="350" y="671.0" width="230" height="63" rx="10" fill="#E8F0FB" stroke="#2F5D9A" stroke-width="1.5" filter="url(#sh)"/>
+<rect x="350" y="681.0" width="4" height="43" rx="2" fill="#2F5D9A"/>
+<text x="366" y="697.0" font-size="15" font-weight="700" fill="#1F3A5F">AD CS + LDAPS</text>
+<text x="366" y="717.0" font-size="12.5" fill="#4B5563">DONE-adcs</text>
+<rect x="350" y="787.0" width="230" height="63" rx="10" fill="#E8F0FB" stroke="#2F5D9A" stroke-width="1.5" filter="url(#sh)"/>
+<rect x="350" y="797.0" width="4" height="43" rx="2" fill="#2F5D9A"/>
+<text x="366" y="813.0" font-size="15" font-weight="700" fill="#1F3A5F">AD FS</text>
+<text x="366" y="833.0" font-size="12.5" fill="#4B5563">KDS, gMSA, серт CA, ферма</text>
+<rect x="350" y="903.0" width="230" height="79" rx="10" fill="#E8F0FB" stroke="#2F5D9A" stroke-width="1.5" filter="url(#sh)"/>
+<rect x="350" y="913.0" width="4" height="59" rx="2" fill="#2F5D9A"/>
+<text x="366" y="929.0" font-size="15" font-weight="700" fill="#1F3A5F">Keycloak</text>
+<text x="366" y="949.0" font-size="12.5" fill="#4B5563">JDK 21, TLS, realm, LDAP,</text>
+<text x="366" y="965.0" font-size="12.5" fill="#4B5563">TOTP</text>
+<rect x="660" y="779.0" width="230" height="79" rx="10" fill="#E8F0FB" stroke="#2F5D9A" stroke-width="1.5" filter="url(#sh)"/>
+<rect x="660" y="789.0" width="4" height="59" rx="2" fill="#2F5D9A"/>
+<text x="676" y="805.0" font-size="15" font-weight="700" fill="#1F3A5F">Exchange SE</text>
+<text x="676" y="825.0" font-size="12.5" fill="#4B5563">features, prereqs, 2 ребута,</text>
+<text x="676" y="841.0" font-size="12.5" fill="#4B5563">setup</text>
+<rect x="350" y="1027.0" width="230" height="63" rx="10" fill="#FDF1E2" stroke="#C7741F" stroke-width="1.5" filter="url(#sh)"/>
+<rect x="350" y="1037.0" width="4" height="43" rx="2" fill="#C7741F"/>
+<text x="366" y="1053.0" font-size="15" font-weight="700" fill="#8A4A0F">bin/verify.sh</text>
+<text x="366" y="1073.0" font-size="12.5" fill="#4B5563">PASS/FAIL по ролям</text>
+<rect x="375" y="1135.0" width="180" height="63" rx="31.5" fill="#FFFFFF" stroke="#9AA3AF" stroke-width="1.5" filter="url(#sh)"/>
+<text x="465.0" y="1163.5" font-size="15" font-weight="700" fill="#374151" text-anchor="middle">Готово</text>
+<text x="465.0" y="1183.5" font-size="12.5" fill="#4B5563" text-anchor="middle">unattend-ISO удалены</text>
+<rect x="40" y="1260" width="16" height="16" rx="4" fill="#FFFFFF" stroke="#9AA3AF" stroke-width="1.5"/>
+<text x="64" y="1273" font-size="12.5" fill="#4B5563">начало / конец</text>
+<rect x="190.0" y="1260" width="16" height="16" rx="4" fill="#E6F6F7" stroke="#2A8C99" stroke-width="1.5"/>
+<text x="214.0" y="1273" font-size="12.5" fill="#4B5563">хост</text>
+<rect x="270.0" y="1260" width="16" height="16" rx="4" fill="#E8F0FB" stroke="#2F5D9A" stroke-width="1.5"/>
+<text x="294.0" y="1273" font-size="12.5" fill="#4B5563">гость сам (state-машина)</text>
+<rect x="490.0" y="1260" width="16" height="16" rx="4" fill="#FDF1E2" stroke="#C7741F" stroke-width="1.5"/>
+<text x="514.0" y="1273" font-size="12.5" fill="#4B5563">проверка</text>
+</svg>

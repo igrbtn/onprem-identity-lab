@@ -1,0 +1,21 @@
+title: "Куда ведёт стенд: вход в Exchange через AD FS и Keycloak"
+subtitle: "AD FS - брокер протоколов для Exchange, Keycloak проверяет пароль в AD и TOTP"
+grid: {cols: 4, col_width: 190, col_gap: 70, row_gap: 70}
+legend:
+  - {kind: external, label: "клиент"}
+  - {kind: security, label: "IdP"}
+  - {kind: stage2, label: "приложение"}
+zones:
+  - {id: lan, label: "Лес corp.example", rows: [0, 1], cols: [1, 3], style: dc}
+nodes:
+  - {id: user, label: "Пользователь", sub: "браузер, Outlook", row: 0, col: 0, kind: external}
+  - {id: ex, label: "Exchange", sub: "OWA/ECP, MAPI/EWS", row: 0, col: 1, kind: stage2}
+  - {id: adfs, label: "AD FS", sub: "WS-Fed, OAuth", row: 0, col: 2, kind: security}
+  - {id: kc, label: "Keycloak", sub: "пароль + TOTP", row: 0, col: 3, kind: security}
+  - {id: ad, label: "Active Directory", sub: "LDAPS, UPN", row: 1, col: 3, shape: db, kind: infra}
+edges:
+  - {from: user, to: ex, label: "1. /owa"}
+  - {from: ex, to: adfs, label: "2. редирект"}
+  - {from: adfs, to: kc, label: "3. SAML (CPT)"}
+  - {from: kc, to: ad, label: "4. LDAP bind"}
+  - {from: adfs, to: ex, label: "5. токен", exit: bottom, enter: bottom, lane: 1}

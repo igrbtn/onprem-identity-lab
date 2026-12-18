@@ -1,0 +1,70 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="900" height="1021" viewBox="0 0 900 1021" font-family="Helvetica Neue, Helvetica, Arial, sans-serif">
+<defs>
+<marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerUnits="userSpaceOnUse" markerWidth="10" markerHeight="10" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="#5B6575"/></marker>
+<marker id="arrow-s" viewBox="0 0 10 10" refX="9" refY="5" markerUnits="userSpaceOnUse" markerWidth="10" markerHeight="10" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="#5B6575"/></marker>
+<marker id="arrow-thick" viewBox="0 0 10 10" refX="9" refY="5" markerUnits="userSpaceOnUse" markerWidth="12" markerHeight="12" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="#5B6575"/></marker>
+<marker id="arrow-thick-s" viewBox="0 0 10 10" refX="9" refY="5" markerUnits="userSpaceOnUse" markerWidth="12" markerHeight="12" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="#5B6575"/></marker>
+<filter id="sh" x="-5%" y="-5%" width="110%" height="120%"><feDropShadow dx="0" dy="1.5" stdDeviation="1.5" flood-color="#0F172A" flood-opacity="0.10"/></filter>
+</defs>
+<rect width="100%" height="100%" fill="#FFFFFF"/>
+<text x="40" y="58" font-size="22" font-weight="700" fill="#111827">Self-driving гость</text>
+<text x="40" y="82" font-size="13.5" fill="#6B7280">Задача Lab-Bootstrap переживает ребуты через C:\Lab\state.txt, хост только читает статус</text>
+<path d="M 450.0 199.0 L 450.0 244.0" fill="none" stroke="#5B6575" stroke-width="1.6" marker-end="url(#arrow)" stroke-linejoin="round"/>
+<path d="M 450.0 307.0 L 450.0 352.0" fill="none" stroke="#5B6575" stroke-width="1.6" marker-end="url(#arrow)" stroke-linejoin="round"/>
+<path d="M 450.0 436.0 L 450.0 481.0" fill="none" stroke="#5B6575" stroke-width="1.6" marker-end="url(#arrow)" stroke-linejoin="round"/>
+<rect x="436.6" y="448.5" width="26.9" height="20" rx="6" fill="#FFFFFF" stroke="#E5E7EB"/>
+<text x="450.0" y="462.5" font-size="11.5" fill="#374151" text-anchor="middle">да</text>
+<path d="M 535.0 394.0 L 640.0 394.0" fill="none" stroke="#5B6575" stroke-width="1.6" marker-end="url(#arrow)" stroke-linejoin="round"/>
+<rect x="570.8" y="384.0" width="33.3" height="20" rx="6" fill="#FFFFFF" stroke="#E5E7EB"/>
+<text x="587.5" y="398.0" font-size="11.5" fill="#374151" text-anchor="middle">нет</text>
+<path d="M 450.0 539.0 L 450.0 584.0" fill="none" stroke="#5B6575" stroke-width="1.6" marker-end="url(#arrow)" stroke-linejoin="round"/>
+<path d="M 365.0 632.0 L 150.0 632.0 L 150.0 733.0" fill="none" stroke="#5B6575" stroke-width="1.6" marker-end="url(#arrow)" stroke-linejoin="round"/>
+<rect x="244.1" y="622.0" width="26.9" height="20" rx="6" fill="#FFFFFF" stroke="#E5E7EB"/>
+<text x="257.5" y="636.0" font-size="11.5" fill="#374151" text-anchor="middle">dc</text>
+<path d="M 535.0 632.0 L 750.0 632.0 L 750.0 725.0" fill="none" stroke="#5B6575" stroke-width="1.6" marker-end="url(#arrow)" stroke-linejoin="round"/>
+<rect x="616.2" y="622.0" width="52.6" height="20" rx="6" fill="#FFFFFF" stroke="#E5E7EB"/>
+<text x="642.5" y="636.0" font-size="11.5" fill="#374151" text-anchor="middle">member</text>
+<path d="M 150.0 796.0 L 150.0 890.0 L 340.0 890.0" fill="none" stroke="#5B6575" stroke-width="1.6" marker-end="url(#arrow)" stroke-linejoin="round"/>
+<path d="M 750.0 804.0 L 750.0 890.0 L 560.0 890.0" fill="none" stroke="#5B6575" stroke-width="1.6" marker-end="url(#arrow)" stroke-linejoin="round"/>
+<rect x="340" y="120.0" width="220" height="79" rx="10" fill="#E8F0FB" stroke="#2F5D9A" stroke-width="1.5" filter="url(#sh)"/>
+<rect x="340" y="130.0" width="4" height="59" rx="2" fill="#2F5D9A"/>
+<text x="356" y="146.0" font-size="15" font-weight="700" fill="#1F3A5F">specialize: arm.ps1</text>
+<text x="356" y="166.0" font-size="12.5" fill="#4B5563">задача AtStartup + каждые 5</text>
+<text x="356" y="182.0" font-size="12.5" fill="#4B5563">мин</text>
+<rect x="340" y="244.0" width="220" height="63" rx="10" fill="#E8F0FB" stroke="#2F5D9A" stroke-width="1.5" filter="url(#sh)"/>
+<rect x="340" y="254.0" width="4" height="43" rx="2" fill="#2F5D9A"/>
+<text x="356" y="270.0" font-size="15" font-weight="700" fill="#1F3A5F">virtio + guest agent</text>
+<text x="356" y="290.0" font-size="12.5" fill="#4B5563">vioserial до агента</text>
+<polygon points="450.0,352.0 535,394.0 450.0,436.0 365,394.0" stroke-linejoin="round" fill="#FDF1E2" stroke="#C7741F" stroke-width="1.5" filter="url(#sh)"/>
+<text x="450.0" y="399.5" font-size="15" font-weight="700" fill="#8A4A0F" text-anchor="middle">NIC Up?</text>
+<rect x="340" y="481.0" width="220" height="58" rx="10" fill="#E8F0FB" stroke="#2F5D9A" stroke-width="1.5" filter="url(#sh)"/>
+<rect x="340" y="491.0" width="4" height="38" rx="2" fill="#2F5D9A"/>
+<text x="356" y="507.0" font-size="15" font-weight="700" fill="#1F3A5F">Статический IP, DNS</text>
+<polygon points="450.0,584.0 535,632.0 450.0,680.0 365,632.0" stroke-linejoin="round" fill="#FDF1E2" stroke="#C7741F" stroke-width="1.5" filter="url(#sh)"/>
+<text x="450.0" y="628.0" font-size="15" font-weight="700" fill="#8A4A0F" text-anchor="middle">DC или</text>
+<text x="450.0" y="647.0" font-size="15" font-weight="700" fill="#8A4A0F" text-anchor="middle">member?</text>
+<rect x="40" y="733.0" width="220" height="63" rx="10" fill="#E8F0FB" stroke="#2F5D9A" stroke-width="1.5" filter="url(#sh)"/>
+<rect x="40" y="743.0" width="4" height="43" rx="2" fill="#2F5D9A"/>
+<text x="56" y="759.0" font-size="15" font-weight="700" fill="#1F3A5F">Install-ADDSForest</text>
+<text x="56" y="779.0" font-size="12.5" fill="#4B5563">state=promote, ребут</text>
+<rect x="640" y="725.0" width="220" height="79" rx="10" fill="#E8F0FB" stroke="#2F5D9A" stroke-width="1.5" filter="url(#sh)"/>
+<rect x="640" y="735.0" width="4" height="59" rx="2" fill="#2F5D9A"/>
+<text x="656" y="751.0" font-size="15" font-weight="700" fill="#1F3A5F">SRV _ldap + 389</text>
+<text x="656" y="771.0" font-size="12.5" fill="#4B5563">потом Add-Computer с</text>
+<text x="656" y="787.0" font-size="12.5" fill="#4B5563">повторами</text>
+<rect x="340" y="849.0" width="220" height="82" rx="10" fill="#E8F0FB" stroke="#2F5D9A" stroke-width="1.5" filter="url(#sh)"/>
+<rect x="340" y="859.0" width="4" height="62" rx="2" fill="#2F5D9A"/>
+<text x="356" y="875.0" font-size="15" font-weight="700" fill="#1F3A5F">DONE-forest /</text>
+<text x="356" y="894.0" font-size="15" font-weight="700" fill="#1F3A5F">DONE-node</text>
+<text x="356" y="914.0" font-size="12.5" fill="#4B5563">задача выключается</text>
+<rect x="640" y="362.5" width="220" height="63" rx="10" fill="#FDECEC" stroke="#C0504D" stroke-width="1.5" filter="url(#sh)"/>
+<rect x="640" y="372.5" width="4" height="43" rx="2" fill="#C0504D"/>
+<text x="656" y="388.5" font-size="15" font-weight="700" fill="#8B1E1B">no-nic / dc-not-ready</text>
+<text x="656" y="408.5" font-size="12.5" fill="#4B5563">ждать следующий запуск</text>
+<rect x="40" y="993" width="16" height="16" rx="4" fill="#E8F0FB" stroke="#2F5D9A" stroke-width="1.5"/>
+<text x="64" y="1006" font-size="12.5" fill="#4B5563">шаг гостя</text>
+<rect x="155.0" y="993" width="16" height="16" rx="4" fill="#FDF1E2" stroke="#C7741F" stroke-width="1.5"/>
+<text x="179.0" y="1006" font-size="12.5" fill="#4B5563">гейт</text>
+<rect x="235.0" y="993" width="16" height="16" rx="4" fill="#FDECEC" stroke="#C0504D" stroke-width="1.5"/>
+<text x="259.0" y="1006" font-size="12.5" fill="#4B5563">повтор по таймеру 5 мин</text>
+</svg>

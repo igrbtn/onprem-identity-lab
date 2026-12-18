@@ -1,0 +1,32 @@
+title: "Порядок раскатки ./deploy.sh"
+subtitle: "Каждый шаг ждёт статус гостя DONE-*; Exchange идёт параллельно AD FS и Keycloak"
+grid: {cols: 3, col_width: 230, col_gap: 80, row_gap: 45, equal_height: false}
+legend:
+  - {kind: external, label: "начало / конец"}
+  - {kind: tool, label: "хост"}
+  - {kind: stage1, label: "гость сам (state-машина)"}
+  - {kind: stage3, label: "проверка"}
+nodes:
+  - {id: s, label: "./deploy.sh", row: 0, col: 1, shape: terminal, kind: external, width: 180}
+  - {id: b, label: "build.sh", sub: "unattend-ISO, qm create, UEFI-ключ", row: 1, col: 1, kind: tool}
+  - {id: f, label: "DC01: промо леса", sub: "DONE-forest", row: 2, col: 1, kind: stage1}
+  - {id: j, label: "IDP01, EX01: join", sub: "DONE-node", row: 3, col: 1, kind: stage1}
+  - {id: d, label: "DNS-записи на DC01", sub: "sts, kc, mail, autodiscover", row: 4, col: 1, kind: tool}
+  - {id: c, label: "AD CS + LDAPS", sub: "DONE-adcs", row: 5, col: 1, kind: stage1}
+  - {id: a, label: "AD FS", sub: "KDS, gMSA, серт CA, ферма", row: 6, col: 1, kind: stage1}
+  - {id: k, label: "Keycloak", sub: "JDK 21, TLS, realm, LDAP, TOTP", row: 7, col: 1, kind: stage1}
+  - {id: e, label: "Exchange SE", sub: "features, prereqs, 2 ребута, setup", row: 6, col: 2, kind: stage1}
+  - {id: v, label: "bin/verify.sh", sub: "PASS/FAIL по ролям", row: 8, col: 1, kind: stage3}
+  - {id: z, label: "Готово", sub: "unattend-ISO удалены", row: 9, col: 1, shape: terminal, kind: external, width: 180}
+edges:
+  - {from: s, to: b}
+  - {from: b, to: f}
+  - {from: f, to: j}
+  - {from: j, to: d}
+  - {from: d, to: c}
+  - {from: c, to: a}
+  - {from: c, to: e, exit: right, enter: top, label: "фоном"}
+  - {from: a, to: k}
+  - {from: k, to: v}
+  - {from: e, to: v, exit: bottom, enter: right, label: "DONE-exchange"}
+  - {from: v, to: z}

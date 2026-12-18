@@ -1,0 +1,29 @@
+title: "Стенд: AD DS, AD CS, AD FS, Keycloak, Exchange на Proxmox"
+subtitle: "Рабочая станция управляет только по SSH, внутрь гостей - через qemu-guest-agent"
+grid: {cols: 4, col_width: 210, col_gap: 70, row_gap: 70}
+legend:
+  - {kind: tool, label: "управление"}
+  - {kind: infra, label: "Proxmox"}
+  - {kind: stage1, label: "AD DS / AD CS"}
+  - {kind: security, label: "AD FS / Keycloak"}
+  - {kind: stage2, label: "Exchange"}
+  - {edge: dashed, label: "guest agent (virtio-serial)"}
+zones:
+  - {id: pve, label: "Кластер Proxmox VE", rows: [0, 0], cols: [1, 3], style: default}
+  - {id: lab, label: "Лес corp.example, подсеть лабы", rows: [1, 2], cols: [1, 3], style: dc}
+nodes:
+  - {id: ws, label: "Рабочая станция", sub: "bash, ssh, python3", row: 0, col: 0, kind: tool}
+  - {id: n1, label: "pve-01", sub: "qm, unattend-ISO", row: 0, col: 1, kind: infra, shape: icon, icon: hypervisor}
+  - {id: n2, label: "pve-02", sub: "qm", row: 0, col: 3, kind: infra, shape: icon, icon: hypervisor}
+  - {id: dc, label: "DC01", sub: "AD DS, DNS, AD CS, LDAPS", row: 1, col: 1, kind: stage1}
+  - {id: idp, label: "IDP01", sub: "AD FS sts:443, Keycloak kc:8443", row: 1, col: 2, kind: security}
+  - {id: ex, label: "EX01", sub: "Exchange SE Mailbox", row: 1, col: 3, kind: stage2}
+  - {id: dns, label: "DNS-записи", sub: "sts, kc -> IDP01; mail, autodiscover -> EX01", row: 2, col: 1, span: 2, kind: note}
+edges:
+  - {from: ws, to: n1, label: "ssh"}
+  - {from: n1, to: n2, style: dotted, noarrow: true, label: "кластер"}
+  - {from: n1, to: dc, style: dashed}
+  - {from: n1, to: idp, style: dashed, exit: bottom, enter: top}
+  - {from: n2, to: ex, style: dashed}
+  - {from: idp, to: dc, label: "LDAPS, gMSA", lane: 1}
+  - {from: ex, to: dc, label: "AD, схема", exit: bottom, enter: bottom, lane: 2}

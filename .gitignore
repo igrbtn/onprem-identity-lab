@@ -1,0 +1,14 @@
+.env
+.env.*
+!.env.example
+*.pem
+*.pfx
+*.p12
+*.key
+id_rsa*
+.DS_Store
+*.log
+*.tmp
+*.ppm
+scratch/
+diagrams/.build/

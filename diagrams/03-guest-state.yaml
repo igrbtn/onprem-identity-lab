@@ -1,0 +1,27 @@
+title: "Self-driving гость"
+subtitle: "Задача Lab-Bootstrap переживает ребуты через C:\\Lab\\state.txt, хост только читает статус"
+grid: {cols: 3, col_width: 220, col_gap: 80, row_gap: 45, equal_height: false}
+legend:
+  - {kind: stage1, label: "шаг гостя"}
+  - {kind: stage3, label: "гейт"}
+  - {kind: legacy, label: "повтор по таймеру 5 мин"}
+nodes:
+  - {id: sp, label: "specialize: arm.ps1", sub: "задача AtStartup + каждые 5 мин", row: 0, col: 1, kind: stage1}
+  - {id: drv, label: "virtio + guest agent", sub: "vioserial до агента", row: 1, col: 1, kind: stage1}
+  - {id: nic, label: "NIC Up?", row: 2, col: 1, shape: decision, kind: stage3, width: 170}
+  - {id: ip, label: "Статический IP, DNS", row: 3, col: 1, kind: stage1}
+  - {id: role, label: "DC или member?", row: 4, col: 1, shape: decision, kind: stage3, width: 170}
+  - {id: promo, label: "Install-ADDSForest", sub: "state=promote, ребут", row: 5, col: 0, kind: stage1}
+  - {id: wait, label: "SRV _ldap + 389", sub: "потом Add-Computer с повторами", row: 5, col: 2, kind: stage1}
+  - {id: done, label: "DONE-forest / DONE-node", sub: "задача выключается", row: 6, col: 1, kind: stage1}
+  - {id: retry, label: "no-nic / dc-not-ready", sub: "ждать следующий запуск", row: 2, col: 2, kind: legacy}
+edges:
+  - {from: sp, to: drv}
+  - {from: drv, to: nic}
+  - {from: nic, to: ip, label: "да", label_at: start}
+  - {from: nic, to: retry, label: "нет", exit: right, enter: left}
+  - {from: ip, to: role}
+  - {from: role, to: promo, label: "dc", exit: left, enter: top}
+  - {from: role, to: wait, label: "member", exit: right, enter: top}
+  - {from: promo, to: done, exit: bottom, enter: left}
+  - {from: wait, to: done, exit: bottom, enter: right}

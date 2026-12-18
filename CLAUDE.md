@@ -1,8 +1,8 @@
 # CLAUDE.md - onprem-identity-lab
 
 ## Overview
-Headless-раскатка AD DS + AD CS + AD FS + Keycloak + Exchange SE на Proxmox VE через
-qemu-guest-agent. Публичный репо: никаких реальных адресов, имён стендов и заказчиков.
+Headless-раскатка AD DS + AD CS + AD FS + Keycloak + Exchange SE + HAProxy на Proxmox VE
+через qemu-guest-agent (Windows) и ssh/cloud-init (Linux), HA-раскладка по умолчанию. Публичный репо: никаких реальных адресов, имён стендов и заказчиков.
 Класс: B
 
 ## Quick Start
@@ -10,7 +10,7 @@ qemu-guest-agent. Публичный репо: никаких реальных �
 
 ## Architecture
 `lib/` (ssh, qm, unattend-ISO, push/run ролей), `guest/` (bootstrap DC/member),
-`roles/` (state-машины ролей), `bin/` (status, exec, verify, screenshot), `diagrams/`
+`roles/` (state-машины ролей Windows), `linux/` (Keycloak+PostgreSQL, HAProxy+keepalived по ssh), `bin/` (status, exec, verify, screenshot), `diagrams/`
 (YAML-спеки arch-diagram -> PNG/SVG/drawio), `docs/`.
 
 ## Rules
@@ -23,4 +23,4 @@ qemu-guest-agent. Публичный репо: никаких реальных �
 `./tests/static-check.sh` перед каждым коммитом. Живой прогон - `./deploy.sh` на стенде.
 
 ## Versioning
-Semver в README. Текущая 0.1.0.
+Semver в README. Текущая 0.2.0.

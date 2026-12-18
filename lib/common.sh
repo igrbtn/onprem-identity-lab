@@ -76,6 +76,16 @@ vm_with_role() {
     echo "$VMS" | awk -F: -v r="$1" '{n=split($9,a,","); for(i=1;i<=n;i++) if(a[i]==r){print $2; exit}}'
 }
 
+vms_with_role() {
+    # every VM whose roles column contains <role>, space separated, table order
+    echo "$VMS" | awk -F: -v r="$1" '{n=split($9,a,","); for(i=1;i<=n;i++) if(a[i]==r){printf "%s ", $2}}' | sed 's/ $//'
+}
+
+dc_ips() {
+    # IPs of the domain controllers, first DC first, joined with <sep> (default ,)
+    echo "$VMS" | awk -F: -v s="${1:-,}" '{n=split($9,a,","); for(i=1;i<=n;i++) if(a[i]=="dc"||a[i]=="dcreplica"){printf "%s%s", (c++?s:""), $4}}'
+}
+
 # --- secrets ----------------------------------------------------------------
 
 render_secret() {

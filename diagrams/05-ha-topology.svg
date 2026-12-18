@@ -1,0 +1,114 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1116" height="1075" viewBox="0 0 1116 1075" font-family="Helvetica Neue, Helvetica, Arial, sans-serif">
+<defs>
+<marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerUnits="userSpaceOnUse" markerWidth="10" markerHeight="10" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="#5B6575"/></marker>
+<marker id="arrow-s" viewBox="0 0 10 10" refX="9" refY="5" markerUnits="userSpaceOnUse" markerWidth="10" markerHeight="10" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="#5B6575"/></marker>
+<marker id="arrow-thick" viewBox="0 0 10 10" refX="9" refY="5" markerUnits="userSpaceOnUse" markerWidth="12" markerHeight="12" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="#5B6575"/></marker>
+<marker id="arrow-thick-s" viewBox="0 0 10 10" refX="9" refY="5" markerUnits="userSpaceOnUse" markerWidth="12" markerHeight="12" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="#5B6575"/></marker>
+<filter id="sh" x="-5%" y="-5%" width="110%" height="120%"><feDropShadow dx="0" dy="1.5" stdDeviation="1.5" flood-color="#0F172A" flood-opacity="0.10"/></filter>
+</defs>
+<rect width="100%" height="100%" fill="#FFFFFF"/>
+<text x="40" y="58" font-size="22" font-weight="700" fill="#111827">HA-раскладка: каждая роль вдвоём</text>
+<text x="40" y="82" font-size="13.5" fill="#6B7280">Клиенты ходят на один VIP; пары разнесены по узлам Proxmox, отказ любой одной VM сервис не останавливает</text>
+<rect x="22" y="235" width="1072" height="152" rx="14" fill="#F6F7F9" stroke="#C3C9D2" stroke-width="1.3"/>
+<rect x="22" y="421" width="1072" height="258" rx="14" fill="#F8F6FD" stroke="#D3C8F0" stroke-width="1.3"/>
+<rect x="22" y="713" width="1072" height="137" rx="14" fill="#F5F8FD" stroke="#B9CCE6" stroke-width="1.3"/>
+<rect x="22" y="884" width="1072" height="119" rx="14" fill="#F7F7F9" stroke="#C9CDD6" stroke-width="1.3"/>
+<path d="M 558.0 183.0 L 558.0 273.0" fill="none" stroke="#5B6575" stroke-width="1.6" marker-end="url(#arrow)" stroke-linejoin="round"/>
+<rect x="541.3" y="204.5" width="33.3" height="20" rx="6" fill="#FFFFFF" stroke="#E5E7EB"/>
+<text x="558.0" y="218.5" font-size="11.5" fill="#374151" text-anchor="middle">443</text>
+<path d="M 270.0 299.0 L 532.0 299.0" fill="none" stroke="#5B6575" stroke-width="1.6" marker-end="url(#arrow)" stroke-linejoin="round"/>
+<rect x="374.7" y="289.0" width="52.6" height="20" rx="6" fill="#FFFFFF" stroke="#E5E7EB"/>
+<text x="401.0" y="303.0" font-size="11.5" fill="#374151" text-anchor="middle">держит</text>
+<path d="M 846.0 299.0 L 584.0 299.0" fill="none" stroke="#5B6575" stroke-width="1.5" stroke-dasharray="7 5" marker-end="url(#arrow)" stroke-linejoin="round"/>
+<rect x="685.5" y="289.0" width="59.1" height="20" rx="6" fill="#FFFFFF" stroke="#E5E7EB"/>
+<text x="715.0" y="303.0" font-size="11.5" fill="#374151" text-anchor="middle">заберёт</text>
+<path d="M 175.0 273.0 L 175.0 227.0 L 981.0 227.0 L 981.0 273.0" fill="none" stroke="#5B6575" stroke-width="1.4" stroke-dasharray="2 4" stroke-linejoin="round"/>
+<rect x="411.5" y="217.0" width="91.3" height="20" rx="6" fill="#FFFFFF" stroke="#E5E7EB"/>
+<text x="457.1" y="231.0" font-size="11.5" fill="#374151" text-anchor="middle">VRRP unicast</text>
+<path d="M 443.0 490.5 L 270.0 490.5" fill="none" stroke="#5B6575" stroke-width="1.4" stroke-dasharray="2 4" stroke-linejoin="round"/>
+<path d="M 673.0 490.5 L 846.0 490.5" fill="none" stroke="#5B6575" stroke-width="1.4" stroke-dasharray="2 4" stroke-linejoin="round"/>
+<rect x="688.1" y="480.5" width="142.8" height="20" rx="6" fill="#FFFFFF" stroke="#E5E7EB"/>
+<text x="759.5" y="494.5" font-size="11.5" fill="#374151" text-anchor="middle">конфиг в WID, синхр.</text>
+<path d="M 270.0 621.5 L 846.0 621.5" fill="none" stroke="#5B6575" stroke-width="2.6" marker-end="url(#arrow-thick)" stroke-linejoin="round"/>
+<rect x="470.5" y="611.5" width="175.0" height="20" rx="6" fill="#FFFFFF" stroke="#E5E7EB"/>
+<text x="558.0" y="625.5" font-size="11.5" fill="#374151" text-anchor="middle">streaming WAL, Infinispan</text>
+<path d="M 270.0 791.5 L 443.0 791.5" fill="none" stroke="#5B6575" stroke-width="2.6" marker-start="url(#arrow-thick-s)" marker-end="url(#arrow-thick)" stroke-linejoin="round"/>
+<path d="M 673.0 791.5 L 846.0 791.5" fill="none" stroke="#5B6575" stroke-width="2.6" marker-start="url(#arrow-thick-s)" marker-end="url(#arrow-thick)" stroke-linejoin="round"/>
+<path d="M 270.0 953.5 L 846.0 953.5" fill="none" stroke="#5B6575" stroke-width="2.6" marker-start="url(#arrow-thick-s)" marker-end="url(#arrow-thick)" stroke-linejoin="round"/>
+<rect x="525.2" y="943.5" width="65.5" height="20" rx="6" fill="#FFFFFF" stroke="#E5E7EB"/>
+<text x="558.0" y="957.5" font-size="11.5" fill="#374151" text-anchor="middle">AD + DNS</text>
+<text x="38" y="257" font-size="12.5" font-weight="700" fill="#4B5563" letter-spacing="0.4" stroke="#F6F7F9" stroke-width="5" paint-order="stroke">ПУБЛИКАЦИЯ</text>
+<text x="38" y="443" font-size="12.5" font-weight="700" fill="#4C2F96" letter-spacing="0.4" stroke="#F8F6FD" stroke-width="5" paint-order="stroke">ИДЕНТИФИКАЦИЯ</text>
+<text x="38" y="735" font-size="12.5" font-weight="700" fill="#1F3A5F" letter-spacing="0.4" stroke="#F5F8FD" stroke-width="5" paint-order="stroke">ПОЧТА</text>
+<text x="38" y="906" font-size="12.5" font-weight="700" fill="#4B5563" letter-spacing="0.4" stroke="#F7F7F9" stroke-width="5" paint-order="stroke">ЛЕС CORP.EXAMPLE</text>
+<rect x="443" y="120.0" width="230" height="63" rx="10" fill="#FFFFFF" stroke="#9AA3AF" stroke-width="1.5" filter="url(#sh)"/>
+<rect x="443" y="130.0" width="4" height="43" rx="2" fill="#9AA3AF"/>
+<text x="459" y="146.0" font-size="15" font-weight="700" fill="#374151">Outlook, OWA, браузер</text>
+<text x="459" y="166.0" font-size="12.5" fill="#4B5563">mail, autodiscover, sts, kc</text>
+<rect x="40" y="273.0" width="230" height="96" rx="10" fill="#E6F6F7" stroke="#2A8C99" stroke-width="1.5" filter="url(#sh)"/>
+<rect x="40" y="283.0" width="4" height="76" rx="2" fill="#2A8C99"/>
+<text x="56" y="299.0" font-size="15" font-weight="700" fill="#16616B">HAP01</text>
+<text x="56" y="319.0" font-size="12.5" fill="#4B5563">VRRP MASTER, pve-02</text>
+<g transform="translate(532.0 273.0)"><rect width="52" height="52" rx="11" fill="#2A8C99" filter="url(#sh)"/><g transform="translate(2 2)"><circle cx="13" cy="24" r="3" fill="#FFFFFF"/><path d="M15 24 L36 24 M32.0 27.5 L36 24 L32.0 20.5" fill="none" stroke="#FFFFFF" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/><path d="M16 22 L33 13 M16 26 L33 35" fill="none" stroke="#FFFFFF" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/><path d="M29 13 L36 13 M32.0 16.5 L36 13 L32.0 9.5" fill="none" stroke="#FFFFFF" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/><path d="M29 35 L36 35 M32.0 38.5 L36 35 L32.0 31.5" fill="none" stroke="#FFFFFF" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></g></g>
+<text x="558.0" y="345.0" font-size="13" font-weight="700" fill="#1F2937" text-anchor="middle">VIP 10.0.0.40</text>
+<text x="558.0" y="361.0" font-size="11.5" fill="#4B5563" text-anchor="middle">TLS, маршрут по Host</text>
+<rect x="846" y="273.0" width="230" height="96" rx="10" fill="#E6F6F7" stroke="#2A8C99" stroke-width="1.5" filter="url(#sh)"/>
+<rect x="846" y="283.0" width="4" height="76" rx="2" fill="#2A8C99"/>
+<text x="862" y="299.0" font-size="15" font-weight="700" fill="#16616B">HAP02</text>
+<text x="862" y="319.0" font-size="12.5" fill="#4B5563">VRRP BACKUP, pve-03</text>
+<rect x="40" y="459.0" width="230" height="63" rx="10" fill="#F1EDFB" stroke="#7A5AC8" stroke-width="1.5" filter="url(#sh)"/>
+<rect x="40" y="469.0" width="4" height="43" rx="2" fill="#7A5AC8"/>
+<text x="56" y="485.0" font-size="15" font-weight="700" fill="#4C2F96">ADFS01</text>
+<text x="56" y="505.0" font-size="12.5" fill="#4B5563">ферма WID, первичный</text>
+<rect x="846" y="459.0" width="230" height="63" rx="10" fill="#F1EDFB" stroke="#7A5AC8" stroke-width="1.5" filter="url(#sh)"/>
+<rect x="846" y="469.0" width="4" height="43" rx="2" fill="#7A5AC8"/>
+<text x="862" y="485.0" font-size="15" font-weight="700" fill="#4C2F96">ADFS02</text>
+<text x="862" y="505.0" font-size="12.5" fill="#4B5563">узел фермы</text>
+<rect x="443" y="459.0" width="230" height="63" rx="10" fill="#FFF8DB" stroke="#D9B44A" stroke-width="1.5" filter="url(#sh)"/>
+<rect x="443" y="469.0" width="4" height="43" rx="2" fill="#D9B44A"/>
+<text x="459" y="485.0" font-size="15" font-weight="700" fill="#6B5310">gMSA + общий серт</text>
+<text x="459" y="505.0" font-size="12.5" fill="#4B5563">sts.corp.example</text>
+<rect x="40" y="582.0" width="230" height="79" rx="10" fill="#F1EDFB" stroke="#7A5AC8" stroke-width="1.5" filter="url(#sh)"/>
+<rect x="40" y="592.0" width="4" height="59" rx="2" fill="#7A5AC8"/>
+<text x="56" y="608.0" font-size="15" font-weight="700" fill="#4C2F96">KC01</text>
+<text x="56" y="628.0" font-size="12.5" fill="#4B5563">Keycloak + PostgreSQL</text>
+<text x="56" y="644.0" font-size="12.5" fill="#4B5563">primary</text>
+<rect x="846" y="582.0" width="230" height="79" rx="10" fill="#F1EDFB" stroke="#7A5AC8" stroke-width="1.5" filter="url(#sh)"/>
+<rect x="846" y="592.0" width="4" height="59" rx="2" fill="#7A5AC8"/>
+<text x="862" y="608.0" font-size="15" font-weight="700" fill="#4C2F96">KC02</text>
+<text x="862" y="628.0" font-size="12.5" fill="#4B5563">Keycloak + PostgreSQL</text>
+<text x="862" y="644.0" font-size="12.5" fill="#4B5563">standby</text>
+<rect x="40" y="751.0" width="230" height="81" rx="10" fill="#E7F5EC" stroke="#2E8B57" stroke-width="1.5" filter="url(#sh)"/>
+<rect x="40" y="761.0" width="4" height="61" rx="2" fill="#2E8B57"/>
+<text x="56" y="777.0" font-size="15" font-weight="700" fill="#1E5E3A">EX01</text>
+<text x="56" y="797.0" font-size="12.5" fill="#4B5563">Mailbox, копия БД 1</text>
+<path d="M 443 760.0 A 115.0 9 0 0 1 673 760.0 L 673 823.0 A 115.0 9 0 0 1 443 823.0 Z" fill="#E7F5EC" stroke="#2E8B57" stroke-width="1.5" filter="url(#sh)"/><path d="M 443 760.0 A 115.0 9 0 0 0 673 760.0" fill="none" stroke="#2E8B57" stroke-width="1.5"/>
+<text x="558.0" y="794.5" font-size="15" font-weight="700" fill="#1E5E3A" text-anchor="middle">DAG01</text>
+<text x="558.0" y="814.5" font-size="12.5" fill="#4B5563" text-anchor="middle">без IP, свидетель на DC02</text>
+<rect x="846" y="751.0" width="230" height="81" rx="10" fill="#E7F5EC" stroke="#2E8B57" stroke-width="1.5" filter="url(#sh)"/>
+<rect x="846" y="761.0" width="4" height="61" rx="2" fill="#2E8B57"/>
+<text x="862" y="777.0" font-size="15" font-weight="700" fill="#1E5E3A">EX02</text>
+<text x="862" y="797.0" font-size="12.5" fill="#4B5563">Mailbox, копия БД 2</text>
+<rect x="40" y="922.0" width="230" height="63" rx="10" fill="#E8F0FB" stroke="#2F5D9A" stroke-width="1.5" filter="url(#sh)"/>
+<rect x="40" y="932.0" width="4" height="43" rx="2" fill="#2F5D9A"/>
+<text x="56" y="948.0" font-size="15" font-weight="700" fill="#1F3A5F">DC01</text>
+<text x="56" y="968.0" font-size="12.5" fill="#4B5563">AD DS, DNS, AD CS</text>
+<rect x="846" y="922.0" width="230" height="63" rx="10" fill="#E8F0FB" stroke="#2F5D9A" stroke-width="1.5" filter="url(#sh)"/>
+<rect x="846" y="932.0" width="4" height="43" rx="2" fill="#2F5D9A"/>
+<text x="862" y="948.0" font-size="15" font-weight="700" fill="#1F3A5F">DC02</text>
+<text x="862" y="968.0" font-size="12.5" fill="#4B5563">AD DS, DNS, свидетель</text>
+<rect x="40" y="1047" width="16" height="16" rx="4" fill="#FFFFFF" stroke="#9AA3AF" stroke-width="1.5"/>
+<text x="64" y="1060" font-size="12.5" fill="#4B5563">клиенты</text>
+<rect x="141.0" y="1047" width="16" height="16" rx="4" fill="#E6F6F7" stroke="#2A8C99" stroke-width="1.5"/>
+<text x="165.0" y="1060" font-size="12.5" fill="#4B5563">HAProxy + keepalived</text>
+<rect x="333.0" y="1047" width="16" height="16" rx="4" fill="#F1EDFB" stroke="#7A5AC8" stroke-width="1.5"/>
+<text x="357.0" y="1060" font-size="12.5" fill="#4B5563">AD FS / Keycloak</text>
+<rect x="497.0" y="1047" width="16" height="16" rx="4" fill="#E7F5EC" stroke="#2E8B57" stroke-width="1.5"/>
+<text x="521.0" y="1060" font-size="12.5" fill="#4B5563">Exchange SE</text>
+<rect x="626.0" y="1047" width="16" height="16" rx="4" fill="#E8F0FB" stroke="#2F5D9A" stroke-width="1.5"/>
+<text x="650.0" y="1060" font-size="12.5" fill="#4B5563">AD DS / AD CS</text>
+<line x1="769.0" y1="1055" x2="799.0" y2="1055" stroke="#5B6575" stroke-width="2.6"/>
+<text x="807.0" y="1060" font-size="12.5" fill="#4B5563">репликация</text>
+<line x1="905.0" y1="1055" x2="935.0" y2="1055" stroke="#5B6575" stroke-width="1.6" stroke-dasharray="7 5"/>
+<text x="943.0" y="1060" font-size="12.5" fill="#4B5563">резерв</text>
+</svg>

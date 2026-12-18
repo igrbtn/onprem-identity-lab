@@ -8,6 +8,7 @@ $IP      = '__IP__'
 $Prefix  = __PREFIX__
 $Gateway = '__GW__'
 $DnsSrv  = '__DNS__'
+$DnsAll  = '__DNS_ALL__' -split ','
 $Domain  = '__DOMAIN__'
 $NetBios = '__NETBIOS__'
 
@@ -78,8 +79,8 @@ if ($step -eq 'start') {
         Get-NetIPAddress -InterfaceIndex $ifc.ifIndex -AddressFamily IPv4 -ErrorAction SilentlyContinue | Remove-NetIPAddress -Confirm:$false -ErrorAction SilentlyContinue
         Remove-NetRoute -InterfaceIndex $ifc.ifIndex -Confirm:$false -ErrorAction SilentlyContinue
         New-NetIPAddress -InterfaceIndex $ifc.ifIndex -IPAddress $IP -PrefixLength $Prefix -DefaultGateway $Gateway -ErrorAction Stop | Out-Null
-        Set-DnsClientServerAddress -InterfaceIndex $ifc.ifIndex -ServerAddresses $DnsSrv
-        Log "static IP $IP, DNS $DnsSrv set on $($ifc.Name)"
+        Set-DnsClientServerAddress -InterfaceIndex $ifc.ifIndex -ServerAddresses $DnsAll
+        Log "static IP $IP, DNS $($DnsAll -join ',') set on $($ifc.Name)"
     } catch {
         Log ('net cfg ERROR: ' + $_.Exception.Message)
         Status 'bootstrap|net-error'

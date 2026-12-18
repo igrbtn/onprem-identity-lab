@@ -9,11 +9,14 @@
 # download.microsoft.com (.NET 4.8 offline installer, UCMA 4.0 runtime).
 # Validated on Proxmox: Exchange SE RTM on WS2025, 2016 CU23 on WS2016.
 # Read docs/08-gotchas.md (Exchange) before debugging a failed install.
-# Placeholders: __VMTAG__ __TASK__ __NETBIOS__ __ORG__ __LAB_PW__
+# Placeholders: __VMTAG__ __TASK__ __NETBIOS__ __ORG__ __PREP__ __LAB_PW__
+# PREP=yes on the first server (PrepareSchema/AD/AllDomains), no on the next ones:
+# they must not run while another server is still preparing the forest.
 
 $VmTag   = '__VMTAG__'
 $NetBios = '__NETBIOS__'
 $OrgName = '__ORG__'
+$Prep    = '__PREP__'
 $Task    = '__TASK__'
 
 $dir = 'C:\Lab'; $state = "$dir\exch-state.txt"; $log = "$dir\role_exchange.log"
@@ -62,7 +65,7 @@ if ($step -eq 'features') {
         'Web-Http-Tracing', 'Web-ISAPI-Ext', 'Web-ISAPI-Filter', 'Web-Lgcy-Mgmt-Console', 'Web-Metabase',
         'Web-Mgmt-Console', 'Web-Mgmt-Service', 'Web-Net-Ext45', 'Web-Request-Monitor', 'Web-Server',
         'Web-Stat-Compression', 'Web-Static-Content', 'Web-Windows-Auth', 'Web-WMI',
-        'Windows-Identity-Foundation', 'RSAT-ADDS'
+        'Windows-Identity-Foundation', 'RSAT-ADDS', 'Failover-Clustering'
     )
     # Install-WindowsFeature rejects the whole list on one unknown name, and the
     # catalog differs between Core / Desktop and OS versions.
@@ -167,6 +170,7 @@ if ($step -eq 'install') {
         ForEach-Object { Remove-ItemProperty -Path $_.PSPath -Name 'Watermark', 'Action' -ErrorAction SilentlyContinue }
 
     $accept = '/IAcceptExchangeServerLicenseTerms_DiagnosticDataOFF'
+    if ($Prep -eq 'yes') {
     Status 'role-exch|prepare-schema'
     $p = Start-Process $setup -ArgumentList $accept, '/PrepareSchema' -Wait -PassThru -NoNewWindow
     Log ('PrepareSchema exit=' + $p.ExitCode)
@@ -175,6 +179,7 @@ if ($step -eq 'install') {
     Log ('PrepareAD exit=' + $p.ExitCode)
     $p = Start-Process $setup -ArgumentList $accept, '/PrepareAllDomains' -Wait -PassThru -NoNewWindow
     Log ('PrepareAllDomains exit=' + $p.ExitCode)
+    }
 
     Status 'role-exch|install'
     $p = Start-Process $setup -ArgumentList $accept, '/Mode:Install', '/Roles:Mailbox' -Wait -PassThru -NoNewWindow

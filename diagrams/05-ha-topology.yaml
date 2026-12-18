@@ -1,0 +1,42 @@
+title: "HA-раскладка: каждая роль вдвоём"
+subtitle: "Клиенты ходят на один VIP; пары разнесены по узлам Proxmox, отказ любой одной VM сервис не останавливает"
+grid: {cols: 3, col_width: 230, col_gap: 90, row_gap: 60}
+legend:
+  - {kind: external, label: "клиенты"}
+  - {kind: tool, label: "HAProxy + keepalived"}
+  - {kind: security, label: "AD FS / Keycloak"}
+  - {kind: stage2, label: "Exchange SE"}
+  - {kind: stage1, label: "AD DS / AD CS"}
+  - {edge: thick, label: "репликация"}
+  - {edge: dashed, label: "резерв"}
+zones:
+  - {id: edge, label: "Публикация", rows: [1, 1], cols: [0, 2], style: perimeter}
+  - {id: idp, label: "Идентификация", rows: [2, 3], cols: [0, 2], style: security}
+  - {id: mail, label: "Почта", rows: [4, 4], cols: [0, 2], style: dc}
+  - {id: ad, label: "Лес corp.example", rows: [5, 5], cols: [0, 2], style: dc2}
+nodes:
+  - {id: cl, label: "Outlook, OWA, браузер", sub: "mail, autodiscover, sts, kc", row: 0, col: 1, kind: external}
+  - {id: h1, label: "HAP01", sub: "VRRP MASTER, pve-02", row: 1, col: 0, kind: tool}
+  - {id: vip, label: "VIP 10.0.0.40", sub: "TLS, маршрут по Host", row: 1, col: 1, kind: tool, shape: icon, icon: lb}
+  - {id: h2, label: "HAP02", sub: "VRRP BACKUP, pve-03", row: 1, col: 2, kind: tool}
+  - {id: a1, label: "ADFS01", sub: "ферма WID, первичный", row: 2, col: 0, kind: security}
+  - {id: a2, label: "ADFS02", sub: "узел фермы", row: 2, col: 2, kind: security}
+  - {id: gm, label: "gMSA + общий серт", sub: "sts.corp.example", row: 2, col: 1, kind: note}
+  - {id: k1, label: "KC01", sub: "Keycloak + PostgreSQL primary", row: 3, col: 0, kind: security}
+  - {id: k2, label: "KC02", sub: "Keycloak + PostgreSQL standby", row: 3, col: 2, kind: security}
+  - {id: e1, label: "EX01", sub: "Mailbox, копия БД 1", row: 4, col: 0, kind: stage2}
+  - {id: dag, label: "DAG01", sub: "без IP, свидетель на DC02", row: 4, col: 1, kind: stage2, shape: db}
+  - {id: e2, label: "EX02", sub: "Mailbox, копия БД 2", row: 4, col: 2, kind: stage2}
+  - {id: d1, label: "DC01", sub: "AD DS, DNS, AD CS", row: 5, col: 0, kind: stage1}
+  - {id: d2, label: "DC02", sub: "AD DS, DNS, свидетель", row: 5, col: 2, kind: stage1}
+edges:
+  - {from: cl, to: vip, label: "443"}
+  - {from: h1, to: vip, label: "держит"}
+  - {from: h2, to: vip, style: dashed, label: "заберёт"}
+  - {from: h1, to: h2, style: dotted, noarrow: true, exit: top, enter: top, lane: 2, label: "VRRP unicast"}
+  - {from: gm, to: a1, style: dotted, noarrow: true}
+  - {from: gm, to: a2, style: dotted, noarrow: true, label: "конфиг в WID, синхр."}
+  - {from: k1, to: k2, style: thick, label: "streaming WAL, Infinispan", lane: 0}
+  - {from: e1, to: dag, style: thick, both: true}
+  - {from: dag, to: e2, style: thick, both: true}
+  - {from: d1, to: d2, style: thick, both: true, label: "AD + DNS"}

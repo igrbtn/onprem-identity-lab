@@ -1,0 +1,39 @@
+title: "Порядок раскатки HA ./deploy.sh"
+subtitle: "Первый Exchange готовит AD и ставится фоном; второй - строго после первого, затем DAG"
+grid: {cols: 3, col_width: 240, col_gap: 80, row_gap: 40, equal_height: false}
+legend:
+  - {kind: external, label: "начало / конец"}
+  - {kind: tool, label: "хост: ssh / CA"}
+  - {kind: stage1, label: "Windows-гость сам"}
+  - {kind: security, label: "Linux по ssh"}
+  - {kind: stage3, label: "проверка"}
+nodes:
+  - {id: s, label: "./deploy.sh", row: 0, col: 1, shape: terminal, kind: external, width: 180}
+  - {id: b, label: "build.sh", sub: "6 Windows unattend + 4 Debian cloud-init", row: 1, col: 1, kind: tool}
+  - {id: f, label: "DC01: лес", sub: "DONE-forest", row: 2, col: 1, kind: stage1}
+  - {id: r, label: "DC02: реплика; join", sub: "DONE-replica, DONE-node", row: 3, col: 1, kind: stage1}
+  - {id: c, label: "AD CS + LDAPS на обоих DC", sub: "DONE-adcs, certutil -pulse", row: 4, col: 1, kind: stage1}
+  - {id: p, label: "CSR HAProxy -> CA", sub: "svc-kc-ldap, ca.pem, DONE-dcpost", row: 5, col: 1, kind: tool}
+  - {id: e1, label: "EX01: PrepareAD + setup", sub: "фоном, 60-90 мин", row: 5, col: 2, kind: stage1}
+  - {id: a, label: "ADFS01 ферма -> ADFS02", sub: "PFX с первичного, Add-AdfsFarmNode", row: 6, col: 1, kind: stage1}
+  - {id: k, label: "KC01 primary -> KC02 standby", sub: "pg_basebackup, realm, LDAP, TOTP", row: 7, col: 1, kind: security}
+  - {id: h, label: "HAP01 / HAP02", sub: "haproxy.cfg, keepalived VIP", row: 8, col: 1, kind: security}
+  - {id: e2, label: "EX02 setup", sub: "после DONE-exchange на EX01", row: 8, col: 2, kind: stage1}
+  - {id: g, label: "DAG01", sub: "свидетель, копии БД, Healthy", row: 9, col: 2, kind: stage1}
+  - {id: v, label: "bin/verify.sh", sub: "PASS/FAIL, включая VIP и DAG", row: 10, col: 1, kind: stage3}
+  - {id: z, label: "Готово", sub: "unattend-ISO удалены", row: 11, col: 1, shape: terminal, kind: external, width: 180}
+edges:
+  - {from: s, to: b}
+  - {from: b, to: f}
+  - {from: f, to: r}
+  - {from: r, to: c}
+  - {from: c, to: p}
+  - {from: c, to: e1, exit: right, enter: top, label: "фоном"}
+  - {from: p, to: a}
+  - {from: a, to: k}
+  - {from: k, to: h}
+  - {from: e1, to: e2}
+  - {from: e2, to: g}
+  - {from: h, to: v}
+  - {from: g, to: v, exit: bottom, enter: right}
+  - {from: v, to: z}
